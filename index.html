@@ -3,137 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Niharika — Happy Birthday, Waania</title>
+  <title>Happy Birthday, Waania</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
-
-  <!-- Top Music Bar -->
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>For <strong>Niharika</strong></span>
-    </div>
-    <div class="music-pill">
-      <span class="music-label">♪ <em>Tumi</em> — Level Five</span>
-      <a class="music-link" href="https://audiomack.com/highonisd/song/tumi" target="_blank" rel="noopener noreferrer">Open Audiomack</a>
-      <button id="toggleMusicBtn" class="btn-soft" type="button" aria-expanded="false">Play Player</button>
-    </div>
+    <div class="brand">For Niharika</div>
+    <nav class="nav">
+      <a href="#memories">Memories</a>
+      <a href="gifts.html">25 Gift Cards</a>
+      <a href="https://audiomack.com/highonisd/song/tumi" target="_blank" rel="noopener noreferrer">Tumi — Level Five</a>
+    </nav>
   </header>
 
-  <!-- Collapsible Audiomack Embed Drawer -->
-  <section id="musicDrawer" class="music-drawer hidden" aria-label="Music player">
-    <div class="music-drawer-inner">
-      <p class="music-note">Tap play below (or open Audiomack in a new tab) to listen to <strong>Tumi by Level Five</strong> while you explore.</p>
-      <iframe
-        title="Tumi by Level Five on Audiomack"
-        src="https://audiomack.com/embed/highonisd/song/tumi?background=1"
-        scrolling="no"
-        width="100%"
-        height="140"
-        frameborder="0"
-        allow="autoplay"
-      ></iframe>
-    </div>
-  </section>
-
-  <main class="container">
-    <!-- Hero -->
+  <main class="wrap">
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">25 December • Birthday Surprise</p>
-        <h1>Happy Birthday,<br /><span>Waania Rahma</span></h1>
-        <p class="lead">
-          My dearest <strong>Niharika</strong> — from the moment you walked in, the whole room sparkled as if your light illuminated the entire world. Here is a little corner of the internet made just for you, from our first meeting on <strong>30 December 2025</strong> to counting down for your arrival in Dhaka on <strong>1st January at 11:00 PM</strong>.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="gifts.html">Open Your 25 Interactive Gift Cards →</a>
-          <a class="btn-ghost" href="#gallery">See Our Memories</a>
-        </div>
-        <div class="meta-pills">
-          <span>First Met: 30 Dec 2025</span>
-          <span>Dhaka Arrival: 1 Jan, 11 PM</span>
-          <span>Favorite Shade: Lavender &amp; Baby Pink</span>
-        </div>
+      <p class="kicker">25 December</p>
+      <h1>Happy Birthday, Waania</h1>
+      <p class="sub">
+        From the moment you walked in, the whole room felt brighter — like your light was everywhere.
+        First met on 30 December 2025, and counting down until you arrive in Dhaka on 1st January at 11:00 PM.
+      </p>
+      <div class="actions">
+        <a class="btn" href="gifts.html">Open Your 25 Gift Cards</a>
+        <button class="btn-outline" id="musicBtn" type="button">Play Tumi (Level Five)</button>
       </div>
-
-      <div class="hero-frame">
-        <img src="assets/photo_02.jpg" alt="Anik and Waania smiling together" />
-        <div class="frame-caption">Your smile is still my favorite view, Niharika.</div>
-      </div>
-    </section>
-
-    <!-- Love Note & Highlights -->
-    <section class="letter-section">
-      <div class="letter-card">
-        <p class="eyebrow">A Little Letter</p>
-        <h2>Your Light, Your Smile, Your Obhiman</h2>
-        <p>
-          Your smile is genuinely one of the nicest things in this world. And your <em>obhiman</em>? Undefeated. You can never actually stay mad at me — you just turn a little red, and somehow that makes me love you even more.
-        </p>
-        <div class="highlights-grid">
-          <div class="highlight-box">
-            <h3>Favorites You Love</h3>
-            <ul>
-              <li><strong>Colors:</strong> Lavender &amp; baby pink</li>
-              <li><strong>Food &amp; Treats:</strong> Tehari, Ferrero Rocher, blueberry pancake (White Canary), mango sticky rice (Emerald)</li>
-              <li><strong>Drinks:</strong> Lime margarita, lavender matcha, caramel latte w/ oat milk</li>
-              <li><strong>Scent &amp; Style:</strong> Sharee, Miss Dior, Gucci Flora (pink)</li>
-            </ul>
-          </div>
-          <div class="highlight-box">
-            <h3>Soundtrack &amp; Places</h3>
-            <ul>
-              <li><strong>Songs:</strong> <em>Tumi</em> (Level Five), <em>Imaam</em> (Anuv Jain), <em>Jodi Abar</em> (Angel Noor)</li>
-              <li><strong>Watch &amp; Listen:</strong> <em>Yeh Jawaani Hai Deewani</em>, <em>Emily in Paris</em>, Taylor Swift, Vicky</li>
-              <li><strong>Spots:</strong> Lake boat, Oro Dhaka, Bryant Park, Rooftop NY, The Courtyard</li>
-              <li><strong>Cozy Things:</strong> Rojar Eid, Dhaka’s winter &amp; fall, nails done, weekends with Dad</li>
-            </ul>
-          </div>
-        </div>
+      <div id="musicBox" class="music-box hidden">
+        <iframe
+          title="Tumi by Level Five"
+          src="https://audiomack.com/embed/highonisd/song/tumi?background=1"
+          scrolling="no"
+          width="100%"
+          height="120"
+          frameborder="0"
+          allow="autoplay"
+        ></iframe>
       </div>
     </section>
 
-    <!-- Couple Photo Gallery -->
-    <section id="gallery" class="gallery-section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Couple Gallery</p>
-          <h2>Frames of Us</h2>
-        </div>
-        <a class="btn-soft" href="gifts.html">Next: 25 Gift Cards →</a>
-      </div>
+    <section class="note">
+      <p>
+        Your smile is still one of my favorite things, Niharika. And your obhiman — you can never really stay mad at me, you just turn red.
+      </p>
+    </section>
 
-      <div class="gallery-grid">
-        <figure class="photo-card"><img src="assets/photo_01.jpg" alt="Memory 1" /><figcaption>Warm light &amp; quiet closeness</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_02.jpg" alt="Memory 2" /><figcaption>Standing side by side</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_03.jpg" alt="Memory 3" /><figcaption>Golden garlands &amp; big smiles</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_04.jpg" alt="Memory 4" /><figcaption>Celebration in the frame</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_05.jpg" alt="Memory 5" /><figcaption>Laughing right in the middle of the crowd</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_06.jpg" alt="Memory 6" /><figcaption>Playful moments together</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_07.jpg" alt="Memory 7" /><figcaption>Marigold &amp; pink daylight</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_08.jpg" alt="Memory 8" /><figcaption>Under white blooms &amp; butterflies</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_09.jpg" alt="Memory 9" /><figcaption>Spinning in color</figcaption></figure>
-        <figure class="photo-card"><img src="assets/photo_10.jpg" alt="Memory 10" /><figcaption>Your chin on your sleeve, my favorite look</figcaption></figure>
-      </div>
+    <section id="memories" class="gallery">
+      <figure><img src="assets/photo_02.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_01.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_10.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_07.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_03.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_04.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_05.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_06.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_08.jpg" alt="Waania and Anik" /></figure>
+      <figure><img src="assets/photo_09.jpg" alt="Waania and Anik" /></figure>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Made with all my heart for <strong>Waania Rahma (Niharika)</strong> • Birthday 25 Dec • Dhaka Arrival 1 Jan (11 PM)</p>
-  </footer>
-
   <script>
-    const btn = document.getElementById('toggleMusicBtn');
-    const drawer = document.getElementById('musicDrawer');
-    btn.addEventListener('click', () => {
-      const isHidden = drawer.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      btn.textContent = isHidden ? 'Play Player' : 'Hide Player';
+    const musicBtn = document.getElementById('musicBtn');
+    const musicBox = document.getElementById('musicBox');
+    musicBtn.addEventListener('click', () => {
+      musicBox.classList.toggle('hidden');
     });
   </script>
 </body>
