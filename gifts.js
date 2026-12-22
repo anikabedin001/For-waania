@@ -1,6 +1,5 @@
 const BG_PHOTOS = [
   "./assets/photo_01.jpg",
-  "./assets/photo_02.jpg",
   "./assets/photo_03.jpg",
   "./assets/photo_04.jpg",
   "./assets/photo_05.jpg",
@@ -67,7 +66,7 @@ const CARDS = [
    "White Canary-r blueberry pancake, cheesecake, fruity cake, ar Emerald-er mango sticky rice.\nSathe Ferrero Rocher — tomar sweet corner-ta ekdom royal.\nAmi to khabar-er cheye tomar khushi-ta beshi dekhi.\nEkdin shob gula abar try korbo.\nSweetest girl, sweetest cravings."],
 
   ["19 • Songs That Stay",
-   "Tumi by Level Five, Imaam by Anuv Jain, ar Jodi Abar by Angel Noor.\nEi gaan gulo bajle ami nijer ojan-tei tomar kotha bhাবি.\nTaylor Swift ar Anuv Jain-er line guloteo tomake khuje pai.\nDistance-e thakle music-i sobcheye kacher bridge.\nAmader playlist ekhono baki."],
+   "Tumi by Level Five, Imaam by Anuv Jain, ar Jodi Abar by Angel Noor.\nEi gaan gulo bajle ami nijer ojan-tei tomar kotha bhabi.\nTaylor Swift ar Anuv Jain-er line guloteo tomake khuje pai.\nDistance-e thakle music-i sobcheye kacher bridge.\nAmader playlist ekhono baki."],
 
   ["20 • Screen & Vibe",
    "Yeh Jawaani Hai Deewani, Emily in Paris, ar Vicky-r screen presence.\nTomar pochonder cinema-series gulo niye kotha bolte bhalo lage.\nEkta cozy raate blanket-er niche boshe sob dekhar plan ache.\nTumake hashte dekhlei amar half kaaj sesh.\nBest company always."],
@@ -108,7 +107,7 @@ function render() {
   counter.textContent = `${idx + 1} / ${CARDS.length}`;
   cardNum.textContent = String(idx + 1).padStart(2, "0");
   cardTitle.textContent = title;
-  cardBody.innerHTML = body.replace(/\n/g, "<br />");
+  cardBody.textContent = body;
   cardBody.classList.toggle("blurred", !opened.has(idx));
   openBtn.textContent = opened.has(idx) ? "Opened" : "Open Story";
   prevBtn.disabled = idx === 0;
