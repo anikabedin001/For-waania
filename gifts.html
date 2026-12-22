@@ -3,100 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>25 Interactive Gift Cards — For Niharika</title>
+  <title>25 Gift Cards — For Niharika</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
-
   <header class="topbar">
-    <div class="brand">
-      <a href="index.html" class="back-link">← Back to Gallery</a>
-    </div>
-    <div class="music-pill">
-      <span class="music-label">♪ <em>Tumi</em> — Level Five</span>
-      <a class="music-link" href="https://audiomack.com/highonisd/song/tumi" target="_blank" rel="noopener noreferrer">Open Audiomack</a>
-      <button id="toggleMusicBtn" class="btn-soft" type="button" aria-expanded="false">Play Player</button>
-    </div>
+    <a class="brand link" href="index.html">← Back</a>
+    <nav class="nav">
+      <span id="counter">1 / 25</span>
+      <a href="https://audiomack.com/highonisd/song/tumi" target="_blank" rel="noopener noreferrer">Tumi — Level Five</a>
+    </nav>
   </header>
 
-  <section id="musicDrawer" class="music-drawer hidden" aria-label="Music player">
-    <div class="music-drawer-inner">
-      <p class="music-note">Listening to <strong>Tumi by Level Five</strong> — open one gift card at a time, Niharika.</p>
-      <iframe
-        title="Tumi by Level Five on Audiomack"
-        src="https://audiomack.com/embed/highonisd/song/tumi?background=1"
-        scrolling="no"
-        width="100%"
-        height="140"
-        frameborder="0"
-        allow="autoplay"
-      ></iframe>
+  <main class="wrap narrow">
+    <div class="card">
+      <div class="card-num" id="cardNum">01</div>
+      <h1 class="card-title" id="cardTitle"></h1>
+      <p class="card-body blurred" id="cardBody"></p>
+      <div class="card-actions">
+        <button class="btn-outline" id="prevBtn" type="button">Previous</button>
+        <button class="btn" id="openBtn" type="button">Open Card</button>
+        <button class="btn-outline" id="nextBtn" type="button">Next</button>
+      </div>
     </div>
-  </section>
-
-  <main class="container gifts-container">
-    <div class="gifts-header">
-      <p class="eyebrow">Interactive Deck • 1 of 25 at a Time</p>
-      <h1>25 Birthday Gift Cards for Niharika</h1>
-      <p class="lead">No spoilers all at once — unlock and flip each card one by one, or jump to any number from the progress strip.</p>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="progressText">Card 1 of 25</span>
-        <span id="unlockedCount">0 / 25 Opened</span>
-      </div>
-      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-      <div id="stepDots" class="step-dots" aria-label="Jump to gift card"></div>
-    </div>
-
-    <!-- Single Interactive Stage -->
-    <section class="stage-card" aria-live="polite">
-      <div class="stage-top">
-        <span id="cardBadge" class="badge">Gift #01</span>
-        <span id="cardCategory" class="category-tag">Memory</span>
-      </div>
-
-      <div id="photoSlot" class="stage-photo-wrap hidden">
-        <img id="stagePhoto" src="" alt="" />
-      </div>
-
-      <h2 id="cardTitle" class="stage-title"></h2>
-      <p id="cardPrompt" class="stage-prompt"></p>
-
-      <div id="revealBox" class="reveal-box locked">
-        <p id="cardMessage" class="stage-message"></p>
-        <div class="note-box">
-          <label for="herReply">Leave a little note for me on this card (saved in your browser):</label>
-          <textarea id="herReply" rows="2" placeholder="Write your reply or wish here, Niharika..."></textarea>
-          <div class="note-actions">
-            <button id="saveReplyBtn" class="btn-soft" type="button">Save Note</button>
-            <span id="saveStatus" class="save-status"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stage-controls">
-        <button id="prevBtn" class="btn-ghost" type="button">← Previous</button>
-        <button id="revealBtn" class="btn-primary" type="button">Unlock &amp; Reveal Gift</button>
-        <button id="nextBtn" class="btn-ghost" type="button">Next Card →</button>
-      </div>
-    </section>
   </main>
 
   <script src="gifts.js"></script>
-  <script>
-    const btn = document.getElementById('toggleMusicBtn');
-    const drawer = document.getElementById('musicDrawer');
-    btn.addEventListener('click', () => {
-      const isHidden = drawer.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      btn.textContent = isHidden ? 'Play Player' : 'Hide Player';
-    });
-  </script>
 </body>
 </html>
