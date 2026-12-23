@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Waania</title>
+  <title>Happy Bday, Rahma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,33 +17,22 @@
     <div class="brand">For Niharika</div>
     <nav class="nav">
       <a href="gifts.html">25 Gift Cards</a>
-      <a href="https://audiomack.com/highonisd/song/tumi" target="_blank" rel="noopener noreferrer">Tumi — Level Five</a>
+      <button class="nav-audio" id="musicBtn" type="button">Play Tumi</button>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="hero glass">
       <p class="kicker">25 December • For Niharika</p>
-      <h1>Happy Birthday, Waania</h1>
+      <h1>Happy Bday, Rahma 💜✨🌸</h1>
       <p class="sub">
-        From the moment you walked in, the whole room felt brighter — like your light was everywhere.
-        We first met on 30 December 2025, and now I am counting down every hour until you arrive in Dhaka on 1st January at 11:00 PM.
+        It is the birthday of the kindest, most gentle girl in this whole world. This is the very first birthday of yours that I am here for, and I hope we get to celebrate every single one ahead together—with just one wish left in my heart, that every speck of this world knows Waania is mine.
       </p>
       <div class="actions">
         <a class="btn" href="gifts.html">Read Your 25 Story Cards</a>
-        <button class="btn-outline" id="musicBtn" type="button">Play Tumi (Level Five)</button>
+        <button class="btn-outline" id="musicBtnHero" type="button">Play Tumi (Loop)</button>
       </div>
-      <div id="musicBox" class="music-box hidden">
-        <iframe
-          title="Tumi by Level Five"
-          src="https://audiomack.com/embed/highonisd/song/tumi?background=1"
-          scrolling="no"
-          width="100%"
-          height="120"
-          frameborder="0"
-          allow="autoplay"
-        ></iframe>
-      </div>
+      <audio id="bgAudio" src="./assets/tumi.mp3" loop preload="metadata"></audio>
     </section>
 
     <section class="note glass">
@@ -54,11 +43,53 @@
   </main>
 
   <script>
-    const musicBtn = document.getElementById('musicBtn');
-    const musicBox = document.getElementById('musicBox');
-    musicBtn.addEventListener('click', () => {
-      musicBox.classList.toggle('hidden');
+    const audio = document.getElementById('bgAudio');
+    const btns = [document.getElementById('musicBtn'), document.getElementById('musicBtnHero')];
+
+    const KEY_PLAY = 'waania_music_playing';
+    const KEY_TIME = 'waania_music_time';
+
+    function updateLabels() {
+      const text = audio.paused ? 'Play Tumi (Loop)' : 'Pause Tumi';
+      btns.forEach((b) => { if (b) b.textContent = text; });
+    }
+
+    function saveState() {
+      localStorage.setItem(KEY_PLAY, audio.paused ? '0' : '1');
+      localStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
+    }
+
+    async function toggleAudio() {
+      try {
+        if (audio.paused) {
+          await audio.play();
+        } else {
+          audio.pause();
+        }
+      } catch (e) {}
+      saveState();
+      updateLabels();
+    }
+
+    btns.forEach((b) => b && b.addEventListener('click', toggleAudio));
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedTime = parseFloat(localStorage.getItem(KEY_TIME) || '0');
+      if (!Number.isNaN(savedTime) && savedTime > 0) {
+        audio.addEventListener('loadedmetadata', () => {
+          audio.currentTime = savedTime % (audio.duration || savedTime + 1);
+        }, { once: true });
+      }
+      if (localStorage.getItem(KEY_PLAY) === '1') {
+        try {
+          await audio.play();
+        } catch (e) {}
+      }
+      updateLabels();
     });
+
+    setInterval(saveState, 1000);
+    window.addEventListener('beforeunload', saveState);
   </script>
 </body>
 </html>
