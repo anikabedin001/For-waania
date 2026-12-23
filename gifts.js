@@ -119,3 +119,46 @@ prevBtn.addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
 nextBtn.addEventListener("click", () => { if (idx < CARDS.length - 1) { idx++; render(); } });
 
 render();
+
+const bgAudio = document.getElementById("bgAudio");
+const musicBtn = document.getElementById("musicBtn");
+const KEY_PLAY = "waania_music_playing";
+const KEY_TIME = "waania_music_time";
+
+function syncMusicLabel() {
+  if (!bgAudio || !musicBtn) return;
+  musicBtn.textContent = bgAudio.paused ? "Play Tumi (Loop)" : "Pause Tumi";
+}
+
+function saveMusicState() {
+  if (!bgAudio) return;
+  localStorage.setItem(KEY_PLAY, bgAudio.paused ? "0" : "1");
+  localStorage.setItem(KEY_TIME, String(bgAudio.currentTime || 0));
+}
+
+if (bgAudio && musicBtn) {
+  const savedTime = parseFloat(localStorage.getItem(KEY_TIME) || "0");
+  if (!Number.isNaN(savedTime) && savedTime > 0) {
+    bgAudio.addEventListener("loadedmetadata", () => {
+      bgAudio.currentTime = savedTime % (bgAudio.duration || savedTime + 1);
+    }, { once: true });
+  }
+
+  if (localStorage.getItem(KEY_PLAY) === "1") {
+    bgAudio.play().catch(() => {}).finally(syncMusicLabel);
+  } else {
+    syncMusicLabel();
+  }
+
+  musicBtn.addEventListener("click", async () => {
+    try {
+      if (bgAudio.paused) await bgAudio.play();
+      else bgAudio.pause();
+    } catch (e) {}
+    saveMusicState();
+    syncMusicLabel();
+  });
+
+  setInterval(saveMusicState, 1000);
+  window.addEventListener("beforeunload", saveMusicState);
+}
